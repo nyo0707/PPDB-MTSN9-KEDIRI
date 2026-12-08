@@ -126,6 +126,24 @@
         print-color-adjust: exact;
       }
 
+      /* Mode Cetak Laporan Rekapitulasi Admin */
+      body.print-mode-laporan #printableAdminReport,
+      body.print-mode-laporan #printableAdminReport * {
+        visibility: visible;
+      }
+      body.print-mode-laporan #printableAdminReport {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 15px;
+        background: #ffffff !important;
+        box-shadow: none !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
       .no-print {
         display: none !important;
       }
@@ -168,6 +186,330 @@
           </button>
           <button onclick="switchTab('cek-status')" id="nav-cek-status" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:bg-kemenag-light hover:text-kemenag-primary transition flex items-center gap-2">
             <i class="fa-solid fa-magnifying-glass"></i> Cek Status & Cetak
+          </button>
+          <button onclick="switchTab('admin')" id="nav-admin" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold text-amber-800 bg-amber-50 border border-amber-200 hover:bg-amber-100 transition flex items-center gap-2">
+            <i class="fa-solid fa-user-shield"></i> Admin Panitia
+          </button>
+        </nav>
+
+        <!-- Tombol Menu Mobile -->
+        <div class="md:hidden">
+          <button onclick="toggleMobileMenu()" class="p-2.5 rounded-xl text-gray-700 hover:bg-gray-100 focus:outline-none border border-gray-200">
+            <i class="fa-solid fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigasi Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 pt-2 pb-4 space-y-1.5 shadow-lg">
+      <button onclick="switchTab('beranda'); toggleMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-gray-800 hover:bg-kemenag-light flex items-center gap-2.5">
+        <i class="fa-solid fa-house text-kemenag-primary w-5"></i> Beranda
+      </button>
+      <button onclick="switchTab('daftar'); toggleMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-gray-800 hover:bg-kemenag-light flex items-center gap-2.5">
+        <i class="fa-solid fa-file-pen text-kemenag-primary w-5"></i> Formulir Daftar
+      </button>
+      <button onclick="switchTab('cek-status'); toggleMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-gray-800 hover:bg-kemenag-light flex items-center gap-2.5">
+        <i class="fa-solid fa-magnifying-glass text-kemenag-primary w-5"></i> Cek Status & Cetak
+      </button>
+      <button onclick="switchTab('admin'); toggleMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl text-sm font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 flex items-center gap-2.5">
+        <i class="fa-solid fa-user-shield text-amber-700 w-5"></i> Admin Panitia
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="flex-grow">
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: BERANDA (INFORMASI PPDB)                                     -->
+    <!-- =================================================================== -->
+    <section id="tab-beranda" class="tab-content active">
+      <!-- Hero Banner -->
+      <div class="islamic-pattern text-white py-14 sm:py-20 px-4 border-b-4 border-kemenag-gold">
+        <div class="max-w-5xl mx-auto text-center">
+          <p class="font-arabic text-2xl sm:text-3xl text-kemenag-gold mb-2">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+          <span class="inline-block bg-white/15 backdrop-blur-sm text-kemenag-gold text-xs font-bold px-4 py-1.5 rounded-full border border-kemenag-gold/40 mb-4">
+            TAHUN PELAJARAN 2026 / 2027
+          </span>
+          <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-4">
+            Penerimaan Peserta Didik Baru<br/>
+            <span class="text-kemenag-gold">MTsN 9 Kediri</span>
+          </h2>
+          <p class="text-green-100 max-w-2xl mx-auto text-sm sm:text-base mb-8 leading-relaxed">
+            Mewujudkan generasi yang unggul dalam prestasi akademik, berakhlakul karimah, terampil, dan berwawasan lingkungan. Daftarkan putra-putri Anda secara daring dengan mudah dan cepat.
+          </p>
+          <div class="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
+            <button onclick="switchTab('daftar')" class="bg-kemenag-gold hover:bg-yellow-500 text-gray-900 font-extrabold px-8 py-3.5 rounded-xl shadow-lg transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+              <i class="fa-solid fa-user-plus"></i> Daftar Sekarang
+            </button>
+            <button onclick="switchTab('cek-status')" class="bg-white/15 hover:bg-white/25 text-white border border-white/30 font-semibold px-8 py-3.5 rounded-xl transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-print"></i> Cek Status & Cetak Kartu
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Informasi Jadwal & Persyaratan -->
+      <div class="max-w-6xl mx-auto px-4 py-12 space-y-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-100 border-t-4 border-t-kemenag-primary">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-10 h-10 rounded-lg bg-kemenag-light text-kemenag-primary flex items-center justify-center text-lg">
+                <i class="fa-regular fa-calendar-check"></i>
+              </div>
+              <h3 class="text-xl font-bold text-gray-900">Jadwal Pelaksanaan PPDB</h3>
+            </div>
+            <ul class="space-y-4 text-sm">
+              <li class="flex justify-between items-start border-b border-gray-100 pb-3">
+                <div>
+                  <span class="font-bold text-gray-800 block">Jalur Prestasi & Afirmasi</span>
+                  <span class="text-gray-500 text-xs">Pendaftaran & Unggah Berkas Online</span>
+                </div>
+                <span class="bg-kemenag-light text-kemenag-dark font-bold px-3 py-1 rounded-lg text-xs">01 – 15 Mei 2026</span>
+              </li>
+              <li class="flex justify-between items-start border-b border-gray-100 pb-3">
+                <div>
+                  <span class="font-bold text-gray-800 block">Jalur Reguler</span>
+                  <span class="text-gray-500 text-xs">Pendaftaran & Unggah Berkas Online</span>
+                </div>
+                <span class="bg-kemenag-light text-kemenag-dark font-bold px-3 py-1 rounded-lg text-xs">20 Mei – 10 Juni 2026</span>
+              </li>
+              <li class="flex justify-between items-start">
+                <div>
+                  <span class="font-bold text-gray-800 block">Tes Seleksi & Pengumuman</span>
+                  <span class="text-gray-500 text-xs">Cetak Kartu Ujian pada menu Cek Status</span>
+                </div>
+                <span class="bg-amber-50 text-amber-800 font-bold px-3 py-1 rounded-lg text-xs">12 – 18 Juni 2026</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-100 border-t-4 border-t-kemenag-gold">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center text-lg">
+                <i class="fa-solid fa-folder-open"></i>
+              </div>
+              <h3 class="text-xl font-bold text-gray-900">Persyaratan Dokumen</h3>
+            </div>
+            <ul class="space-y-3 text-sm text-gray-700">
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-circle-check text-kemenag-primary mt-1"></i>
+                <span>Scan / Foto <strong>Kartu Keluarga (KK)</strong> dan <strong>Akta Kelahiran</strong>.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-circle-check text-kemenag-primary mt-1"></i>
+                <span>Nomor Induk Siswa Nasional (<strong>NISN</strong>) yang valid dari SD/MI asal.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-circle-check text-kemenag-primary mt-1"></i>
+                <span>Scan <strong>Rapor Kelas 5 & 6</strong> serta Pas Foto berwarna 3x4.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-circle-check text-kemenag-primary mt-1"></i>
+                <span>Sertifikat Kejuaraan (Jalur Prestasi) atau Kartu KIP/PKH (Jalur Afirmasi).</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: FORMULIR PENDAFTARAN                                         -->
+    <!-- =================================================================== -->
+    <section id="tab-daftar" class="tab-content py-10 px-4">
+      <div class="max-w-4xl mx-auto">
+        <div class="bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden">
+          <!-- Header Form -->
+          <div class="bg-kemenag-primary px-6 py-6 text-white border-b-4 border-kemenag-gold">
+            <h2 class="text-2xl font-bold flex items-center gap-2.5">
+              <i class="fa-solid fa-file-signature text-kemenag-gold"></i>
+              Formulir Pendaftaran Calon Peserta Didik Baru
+            </h2>
+            <p class="text-green-100 text-xs sm:text-sm mt-1">
+              Isilah seluruh kolom bertanda (<span class="text-amber-300 font-bold">*</span>) dengan data yang sebenar-benarnya sesuai Akta Kelahiran / Kartu Keluarga.
+            </p>
+          </div>
+
+          <form id="ppdbForm" class="p-6 sm:p-8 space-y-8">
+            
+            <!-- Bagian 1: Jalur & Identitas Calon Siswa -->
+            <div>
+              <h3 class="text-base font-bold text-kemenag-dark uppercase tracking-wider border-b border-gray-200 pb-2 mb-4 flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-kemenag-light text-kemenag-primary text-xs flex items-center justify-center">1</span>
+                Data Pribadi Calon Siswa
+              </h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 mb-1.5">Jalur Pendaftaran <span class="text-red-500">*</span></label>
+                  <select id="jalur_pendaftaran" required class="w-full rounded-xl border-gray-300 border px-4 py-2.5 text-sm focus:ring-2 focus:ring-kemenag-primary focus:border-kemenag-primary outline-none bg-white">
+                    <option value="">-- Pilih Jalur Pendaftaran --</option>
+                    <option value="Reguler">Jalur Reguler</option>
+                    <option value="Prestasi">Jalur Prestasi (Akademik / Non-Akademik / Tahfidz)</option>
+                    <option value="Afirmasi">Jalur Afirmasi (KIP / PKH / KKS)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 mb-1.5">NISN (10 Digit) <span class="text-red-500">*</span></label>
+                  <input type="text" id="nisn" maxlength="10" pattern="\d{10}" placeholder="Contoh: 0134567890" required
+                    class="w-full rounded-xl border-gray-300 border px-4 py-2.5 text-sm focus:ring-2 focus:ring-kemenag-primary focus:border-kemenag-primary outline-none" />
+                  <p class="text-[11px] text-gray-400 mt-1">Masukkan 10 digit angka NISN tanpa spasi.</p>
+                </div>
+
+                <div class="md:col-span-2">
+                  <label class="block text-sm font-semibold text-gray-700 mb-1.5">Nama Lengkap Calon Siswa <span class="text-red-500">*</span></label>
+                  <input type="text" id="nama_lengkap" placeholder="Sesuai Ijazah / Akta Kelahiran" required
+                    class="w-full rounded-xl border-gray-300 border px-4 py-2.5 text-sm focus:ring-2 focus:ring-kemenag-primary focus:border-kemenag-primary outline-none" />
+                </div>
+
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 mb-1.5">Tempat Lahir <span class="text-red-500">*</span></label>
+                  <input type="text" id="tempat_lahir" placeholder="Contoh: Kediri" required
+                    class="w-full rounded-xl border-gray-300 border px-4 py-2.5 text-sm focus:ring-2 focus:ring-kemenag-primary focus:border-kemenag-primary outline-none" />
+                </div>
+
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 mb-1.5">Tanggal Lahir <span class="text-red-500">*</span></label>
+                  <input type="date" id="tanggal_lahir" required
+                    class="w-full rounded-xl border-gray-300 border px-4 py-2.5 text-sm focus:ring-2 focus:ring-kemenag-primary focus:border-kemenag-primary outline-none" />
+                </div>
+
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 mb-1.5">Jenis Kelamin <span class="text-red-500">*</span></label>
+                  <select id="jenis_kelamin" required class="w-full rounded-xl border-gray-300 border px-4 py-2.5 text-sm focus:ring-2 focus:ring-kemenag-primary focus:border-kemenag-primary outline-none bg-white">
+                    <option value="">-- Pilih Jenis Kelamin --</option>
+                    <option value="Laki-laki">Laki-laki</option>
+                    <option value="Perempuan">Perempuan</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 mb-1.5">Asal Sekolah (SD / MI) <span class="text-red-500">*</span></label>
+                  <input type="text" id="asal_sekolah" placeholder="Contoh: MIN 1 Kediri / SDN Pare 1" required
+                    class="w-full rounded-xl border-gray-300 border px-4 py-2.5 text-sm focus:ring-2 focus:ring-kemenag-primary focus:border-kemenag-primary outline-none" />
+                </div>
+
+                <div class="md:col-span-2">
+                  <label class="block text-sm font-semibold text-gray-700 mb-1.5">Alamat Lengkap Rumah <span class="text-red-500">*</span></label>
+                  <textarea id="alamat_lengkap" rows="2" placeholder="Jalan, RT/RW, Dusun, Desa/Kelurahan, Kecamatan, Kabupaten" required
+                    class="w-full rounded-xl border-gray-300 border px-4 py-2.5 text-sm focus:ring-2 focus:ring-kemenag-primary focus:border-kemenag-primary outline-none"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bagian 2: Data Orang Tua / Wali -->
+            <div>
+              <h3 class="text-base font-bold text-kemenag-dark uppercase tracking-wider border-b border-gray-200 pb-2 mb-4 flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-kemenag-light text-kemenag-primary text-xs flex items-center justify-center">2</span>
+                Data Orang Tua / Wali
+              </h3>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 mb-1.5">Nama Ayah Kandung <span class="text-red-500">*</span></label>
+                  <input type="text" id="nama_ayah" placeholder="Nama lengkap ayah" required
+                    class="w-full rounded-xl border-gray-300 border px-4 py-2.5 text-sm focus:ring-2 focus:ring-kemenag-primary focus:border-kemenag-primary outline-none" />
+                </div>
+
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 mb-1.5">Nama Ibu Kandung <span class="text-red-500">*</span></label>
+                  <input type="text" id="nama_ibu" placeholder="Nama lengkap ibu" required
+                    class="w-full rounded-xl border-gray-300 border px-4 py-2.5 text-sm focus:ring-2 focus:ring-kemenag-primary focus:border-kemenag-primary outline-none" />
+                </div>
+
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 mb-1.5">No. HP / WhatsApp Aktif <span class="text-red-500">*</span></label>
+                  <input type="tel" id="no_hp_wa" placeholder="Contoh: 081234567890" required
+                    class="w-full rounded-xl border-gray-300 border px-4 py-2.5 text-sm focus:ring-2 focus:ring-kemenag-primary focus:border-kemenag-primary outline-none" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Bagian 3: Upload Berkas Persyaratan -->
+            <div>
+              <h3 class="text-base font-bold text-kemenag-dark uppercase tracking-wider border-b border-gray-200 pb-2 mb-4 flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-kemenag-light text-kemenag-primary text-xs flex items-center justify-center">3</span>
+                Berkas Persyaratan (KK, Akta, Rapor, Foto)
+              </h3>
+              
+              <div class="bg-gray-50 p-5 rounded-xl border border-gray-200 space-y-4">
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 mb-1.5">
+                    Unggah File Berkas (PDF / JPG / PNG - Maks. 4 MB)
+                  </label>
+                  <input type="file" id="file_berkas" accept=".pdf,.jpg,.jpeg,.png"
+                    class="block w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-kemenag-primary file:text-white hover:file:bg-kemenag-dark cursor-pointer bg-white border border-gray-300 rounded-xl p-1.5" />
+                  <p class="text-xs text-gray-500 mt-1.5">
+                    File akan otomatis tersimpan di Google Drive Panitia PPDB MTsN 9 Kediri.
+                  </p>
+                </div>
+
+                <div class="relative flex py-1 items-center">
+                  <div class="flex-grow border-t border-gray-300"></div>
+                  <span class="flex-shrink mx-4 text-xs text-gray-400 font-semibold uppercase">Atau Tautan Manual</span>
+                  <div class="flex-grow border-t border-gray-300"></div>
+                </div>
+
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 mb-1.5">
+                    Link Folder/File Google Drive Pribadi (Opsional)
+                  </label>
+                  <input type="url" id="link_berkas_manual" placeholder="https://drive.google.com/..."
+                    class="w-full rounded-xl border-gray-300 border px-4 py-2.5 text-sm focus:ring-2 focus:ring-kemenag-primary focus:border-kemenag-primary outline-none bg-white" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Pernyataan & Tombol Submit -->
+            <div class="pt-2">
+              <label class="flex items-start gap-3 cursor-pointer mb-6">
+                <input type="checkbox" id="konfirmasi_data" required class="mt-1 w-4 h-4 text-kemenag-primary rounded focus:ring-kemenag-primary" />
+                <span class="text-xs sm:text-sm text-gray-600">
+                  Saya menyatakan bahwa seluruh data dan dokumen yang diisikan pada formulir ini adalah benar dan dapat dipertanggungjawabkan. Apabila ditemukan ketidaksesuaian data, saya bersedia menerima keputusan panitia PPDB MTsN 9 Kediri.
+                </span>
+              </label>
+
+              <div class="flex flex-col sm:flex-row gap-3 justify-end">
+                <button type="reset" class="px-6 py-3 rounded-xl border border-gray-300 text-gray-700 font-semibold text-sm hover:bg-gray-100 transition">
+                  Reset Form
+                </button>
+                <button type="submit" class="px-8 py-3 rounded-xl bg-kemenag-primary hover:bg-kemenag-dark text-white font-bold text-sm shadow-lg transition flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-paper-plane"></i> Kirim Pendaftaran Sekarang
+                </button>
+              </div>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: CEK STATUS & CETAK BUKTI / KARTU PESERTA UJIAN               -->
+    <!-- =================================================================== -->
+    <section id="tab-cek-status" class="tab-content py-10 px-4">
+      <div class="max-w-3xl mx-auto space-y-8">
+        
+        <!-- Form Pencarian -->
+        <div class="bg-white rounded-2xl shadow-md border border-gray-100 p-6 sm:p-8 no-print">
+          <div class="text-center mb-6">
+            <div class="w-12 h-12 rounded-full bg-kemenag-light text-kemenag-primary flex items-center justify-center text-xl mx-auto mb-3">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-900">Cek Status & Cetak Kartu</h2>
+            <p class="text-sm text-gray-500 mt-1">Masukkan <strong>Nomor Pendaftaran</strong> (contoh: PPDB2026-0001) atau <strong>NISN</strong> Anda.</p>
+          </div>
+
+          <form id="searchStatusForm" class="flex flex-col sm:flex-row gap-3 max-w-xl mx-auto">
+            <input type="text" id="searchQuery" placeholder="Ketik NISN atau No. Pendaftaran..." required
+              class="flex-grow rounded-xl border border-gray-300 px-4 py-3 text-sm focus:ring-2 focus:ring-kemenag-primary focus:border-kemenag-primary outline-none" />
+            <button type="submit" class="bg-kemenag-primary hover:bg-kemenag-dark text-white font-bold px-6 py-3 rounded-xl text-sm shadow transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-search"></i> Cari Data
+            </button>
+          </form>
+        </div>
+
         <!-- Hasil Pencarian / Kartu Bukti Pendaftaran & Kartu Peserta Ujian -->
         <div id="statusResultContainer" class="hidden space-y-6">
           
@@ -390,303 +732,6 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- TAB 2: FORMULIR PENDAFTARAN                                         -->
-    <!-- =================================================================== -->
-    <section id="tab-daftar" class="tab-content py-10 px-4">
-      <div class="max-w-4xl mx-auto">
-        <div class="bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden">
-          <!-- Header Form -->
-          <div class="bg-kemenag-primary px-6 py-6 text-white border-b-4 border-kemenag-gold">
-            <h2 class="text-2xl font-bold flex items-center gap-2.5">
-              <i class="fa-solid fa-file-signature text-kemenag-gold"></i>
-              Formulir Pendaftaran Calon Peserta Didik Baru
-            </h2>
-            <p class="text-green-100 text-xs sm:text-sm mt-1">
-              Isilah seluruh kolom bertanda (<span class="text-amber-300 font-bold">*</span>) dengan data yang sebenar-benarnya sesuai Akta Kelahiran / Kartu Keluarga.
-            </p>
-          </div>
-
-          <form id="ppdbForm" class="p-6 sm:p-8 space-y-8">
-            
-            <!-- Bagian 1: Jalur & Identitas Calon Siswa -->
-            <div>
-              <h3 class="text-base font-bold text-kemenag-dark uppercase tracking-wider border-b border-gray-200 pb-2 mb-4 flex items-center gap-2">
-                <span class="w-6 h-6 rounded-full bg-kemenag-light text-kemenag-primary text-xs flex items-center justify-center">1</span>
-                Data Pribadi Calon Siswa
-              </h3>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <div>
-                  <label class="block text-sm font-semibold text-gray-700 mb-1.5">Jalur Pendaftaran <span class="text-red-500">*</span></label>
-                  <select id="jalur_pendaftaran" required class="w-full rounded-xl border-gray-300 border px-4 py-2.5 text-sm focus:ring-2 focus:ring-kemenag-primary focus:border-kemenag-primary outline-none bg-white">
-                    <option value="">-- Pilih Jalur Pendaftaran --</option>
-                    <option value="Reguler">Jalur Reguler</option>
-                    <option value="Prestasi">Jalur Prestasi (Akademik / Non-Akademik / Tahfidz)</option>
-                    <option value="Afirmasi">Jalur Afirmasi (KIP / PKH / KKS)</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label class="block text-sm font-semibold text-gray-700 mb-1.5">NISN (10 Digit) <span class="text-red-500">*</span></label>
-                  <input type="text" id="nisn" maxlength="10" pattern="\d{10}" placeholder="Contoh: 0134567890" required
-                    class="w-full rounded-xl border-gray-300 border px-4 py-2.5 text-sm focus:ring-2 focus:ring-kemenag-primary focus:border-kemenag-primary outline-none" />
-                  <p class="text-[11px] text-gray-400 mt-1">Masukkan 10 digit angka NISN tanpa spasi.</p>
-                </div>
-
-                <div class="md:col-span-2">
-                  <label class="block text-sm font-semibold text-gray-700 mb-1.5">Nama Lengkap Calon Siswa <span class="text-red-500">*</span></label>
-                  <input type="text" id="nama_lengkap" placeholder="Sesuai Ijazah / Akta Kelahiran" required
-                    class="w-full rounded-xl border-gray-300 border px-4 py-2.5 text-sm focus:ring-2 focus:ring-kemenag-primary focus:border-kemenag-primary outline-none" />
-                </div>
-
-                <div>
-                  <label class="block text-sm font-semibold text-gray-700 mb-1.5">Tempat Lahir <span class="text-red-500">*</span></label>
-                  <input type="text" id="tempat_lahir" placeholder="Contoh: Kediri" required
-                    class="w-full rounded-xl border-gray-300 border px-4 py-2.5 text-sm focus:ring-2 focus:ring-kemenag-primary focus:border-kemenag-primary outline-none" />
-                </div>
-
-                <div>
-                  <label class="block text-sm font-semibold text-gray-700 mb-1.5">Tanggal Lahir <span class="text-red-500">*</span></label>
-                  <input type="date" id="tanggal_lahir" required
-                    class="w-full rounded-xl border-gray-300 border px-4 py-2.5 text-sm focus:ring-2 focus:ring-kemenag-primary focus:border-kemenag-primary outline-none" />
-                </div>
-
-                <div>
-                  <label class="block text-sm font-semibold text-gray-700 mb-1.5">Jenis Kelamin <span class="text-red-500">*</span></label>
-                  <select id="jenis_kelamin" required class="w-full rounded-xl border-gray-300 border px-4 py-2.5 text-sm focus:ring-2 focus:ring-kemenag-primary focus:border-kemenag-primary outline-none bg-white">
-                    <option value="">-- Pilih Jenis Kelamin --</option>
-                    <option value="Laki-laki">Laki-laki</option>
-                    <option value="Perempuan">Perempuan</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label class="block text-sm font-semibold text-gray-700 mb-1.5">Asal Sekolah (SD / MI) <span class="text-red-500">*</span></label>
-                  <input type="text" id="asal_sekolah" placeholder="Contoh: MIN 1 Kediri / SDN Pare 1" required
-                    class="w-full rounded-xl border-gray-300 border px-4 py-2.5 text-sm focus:ring-2 focus:ring-kemenag-primary focus:border-kemenag-primary outline-none" />
-                </div>
-
-                <div class="md:col-span-2">
-                  <label class="block text-sm font-semibold text-gray-700 mb-1.5">Alamat Lengkap Rumah <span class="text-red-500">*</span></label>
-                  <textarea id="alamat_lengkap" rows="2" placeholder="Jalan, RT/RW, Dusun, Desa/Kelurahan, Kecamatan, Kabupaten" required
-                    class="w-full rounded-xl border-gray-300 border px-4 py-2.5 text-sm focus:ring-2 focus:ring-kemenag-primary focus:border-kemenag-primary outline-none"></textarea>
-                </div>
-              </div>
-            </div>
-
-            <!-- Bagian 2: Data Orang Tua / Wali -->
-            <div>
-              <h3 class="text-base font-bold text-kemenag-dark uppercase tracking-wider border-b border-gray-200 pb-2 mb-4 flex items-center gap-2">
-                <span class="w-6 h-6 rounded-full bg-kemenag-light text-kemenag-primary text-xs flex items-center justify-center">2</span>
-                Data Orang Tua / Wali
-              </h3>
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <div>
-                  <label class="block text-sm font-semibold text-gray-700 mb-1.5">Nama Ayah Kandung <span class="text-red-500">*</span></label>
-                  <input type="text" id="nama_ayah" placeholder="Nama lengkap ayah" required
-                    class="w-full rounded-xl border-gray-300 border px-4 py-2.5 text-sm focus:ring-2 focus:ring-kemenag-primary focus:border-kemenag-primary outline-none" />
-                </div>
-
-                <div>
-                  <label class="block text-sm font-semibold text-gray-700 mb-1.5">Nama Ibu Kandung <span class="text-red-500">*</span></label>
-                  <input type="text" id="nama_ibu" placeholder="Nama lengkap ibu" required
-                    class="w-full rounded-xl border-gray-300 border px-4 py-2.5 text-sm focus:ring-2 focus:ring-kemenag-primary focus:border-kemenag-primary outline-none" />
-                </div>
-
-                <div>
-                  <label class="block text-sm font-semibold text-gray-700 mb-1.5">No. HP / WhatsApp Aktif <span class="text-red-500">*</span></label>
-                  <input type="tel" id="no_hp_wa" placeholder="Contoh: 081234567890" required
-                    class="w-full rounded-xl border-gray-300 border px-4 py-2.5 text-sm focus:ring-2 focus:ring-kemenag-primary focus:border-kemenag-primary outline-none" />
-                </div>
-              </div>
-            </div>
-
-            <!-- Bagian 3: Upload Berkas Persyaratan -->
-            <div>
-              <h3 class="text-base font-bold text-kemenag-dark uppercase tracking-wider border-b border-gray-200 pb-2 mb-4 flex items-center gap-2">
-                <span class="w-6 h-6 rounded-full bg-kemenag-light text-kemenag-primary text-xs flex items-center justify-center">3</span>
-                Berkas Persyaratan (KK, Akta, Rapor, Foto)
-              </h3>
-              
-              <div class="bg-gray-50 p-5 rounded-xl border border-gray-200 space-y-4">
-                <div>
-                  <label class="block text-sm font-semibold text-gray-700 mb-1.5">
-                    Unggah File Berkas (PDF / JPG / PNG - Maks. 4 MB)
-                  </label>
-                  <input type="file" id="file_berkas" accept=".pdf,.jpg,.jpeg,.png"
-                    class="block w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-kemenag-primary file:text-white hover:file:bg-kemenag-dark cursor-pointer bg-white border border-gray-300 rounded-xl p-1.5" />
-                  <p class="text-xs text-gray-500 mt-1.5">
-                    File akan otomatis tersimpan di Google Drive Panitia PPDB MTsN 9 Kediri.
-                  </p>
-                </div>
-
-                <div class="relative flex py-1 items-center">
-                  <div class="flex-grow border-t border-gray-300"></div>
-                  <span class="flex-shrink mx-4 text-xs text-gray-400 font-semibold uppercase">Atau Tautan Manual</span>
-                  <div class="flex-grow border-t border-gray-300"></div>
-                </div>
-
-                <div>
-                  <label class="block text-sm font-semibold text-gray-700 mb-1.5">
-                    Link Folder/File Google Drive Pribadi (Opsional)
-                  </label>
-                  <input type="url" id="link_berkas_manual" placeholder="https://drive.google.com/..."
-                    class="w-full rounded-xl border-gray-300 border px-4 py-2.5 text-sm focus:ring-2 focus:ring-kemenag-primary focus:border-kemenag-primary outline-none bg-white" />
-                </div>
-              </div>
-            </div>
-
-            <!-- Pernyataan & Tombol Submit -->
-            <div class="pt-2">
-              <label class="flex items-start gap-3 cursor-pointer mb-6">
-                <input type="checkbox" id="konfirmasi_data" required class="mt-1 w-4 h-4 text-kemenag-primary rounded focus:ring-kemenag-primary" />
-                <span class="text-xs sm:text-sm text-gray-600">
-                  Saya menyatakan bahwa seluruh data dan dokumen yang diisikan pada formulir ini adalah benar dan dapat dipertanggungjawabkan. Apabila ditemukan ketidaksesuaian data, saya bersedia menerima keputusan panitia PPDB MTsN 9 Kediri.
-                </span>
-              </label>
-
-              <div class="flex flex-col sm:flex-row gap-3 justify-end">
-                <button type="reset" class="px-6 py-3 rounded-xl border border-gray-300 text-gray-700 font-semibold text-sm hover:bg-gray-100 transition">
-                  Reset Form
-                </button>
-                <button type="submit" class="px-8 py-3 rounded-xl bg-kemenag-primary hover:bg-kemenag-dark text-white font-bold text-sm shadow-lg transition flex items-center justify-center gap-2">
-                  <i class="fa-solid fa-paper-plane"></i> Kirim Pendaftaran Sekarang
-                </button>
-              </div>
-            </div>
-
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- TAB 3: CEK STATUS & CETAK BUKTI PENDAFTARAN                         -->
-    <!-- =================================================================== -->
-    <section id="tab-cek-status" class="tab-content py-10 px-4">
-      <div class="max-w-3xl mx-auto space-y-8">
-        
-        <!-- Form Pencarian -->
-        <div class="bg-white rounded-2xl shadow-md border border-gray-100 p-6 sm:p-8 no-print">
-          <div class="text-center mb-6">
-            <div class="w-12 h-12 rounded-full bg-kemenag-light text-kemenag-primary flex items-center justify-center text-xl mx-auto mb-3">
-              <i class="fa-solid fa-magnifying-glass"></i>
-            </div>
-            <h2 class="text-2xl font-bold text-gray-900">Cek Status & Cetak Kartu Bukti</h2>
-            <p class="text-sm text-gray-500 mt-1">Masukkan <strong>Nomor Pendaftaran</strong> (contoh: PPDB2026-0001) atau <strong>NISN</strong> Anda.</p>
-          </div>
-
-          <form id="searchStatusForm" class="flex flex-col sm:flex-row gap-3 max-w-xl mx-auto">
-            <input type="text" id="searchQuery" placeholder="Ketik NISN atau No. Pendaftaran..." required
-              class="flex-grow rounded-xl border border-gray-300 px-4 py-3 text-sm focus:ring-2 focus:ring-kemenag-primary focus:border-kemenag-primary outline-none" />
-            <button type="submit" class="bg-kemenag-primary hover:bg-kemenag-dark text-white font-bold px-6 py-3 rounded-xl text-sm shadow transition flex items-center justify-center gap-2">
-              <i class="fa-solid fa-search"></i> Cari Data
-            </button>
-          </form>
-        </div>
-
-        <!-- Hasil Pencarian / Kartu Bukti Pendaftaran -->
-        <div id="statusResultContainer" class="hidden">
-          <div id="printableCard" class="bg-white rounded-2xl shadow-lg border-2 border-kemenag-primary overflow-hidden">
-            <!-- Kop Surat Kartu Bukti -->
-            <div class="bg-kemenag-primary text-white p-5 sm:p-6 border-b-4 border-kemenag-gold flex items-center justify-between">
-              <div class="flex items-center gap-4">
-                <div class="w-14 h-14 rounded-xl bg-white text-kemenag-primary flex items-center justify-center text-3xl font-bold shrink-0">
-                  <i class="fa-solid fa-mosque"></i>
-                </div>
-                <div>
-                  <p class="text-[11px] uppercase tracking-widest text-kemenag-gold font-bold">Kementerian Agama Republik Indonesia</p>
-                  <h3 class="text-lg sm:text-xl font-extrabold">PANITIA PPDB MTsN 9 KEDIRI</h3>
-                  <p class="text-xs text-green-100">Kartu Bukti Pendaftaran Peserta Didik Baru Tahun Pelajaran 2026/2027</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Isi Kartu -->
-            <div class="p-6 sm:p-8 space-y-6">
-              <!-- Baris Nomor Pendaftaran & Status -->
-              <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-gray-50 p-4 rounded-xl border border-gray-200">
-                <div>
-                  <span class="text-xs text-gray-500 uppercase font-semibold block">Nomor Pendaftaran</span>
-                  <span id="card-no-reg" class="text-2xl font-extrabold text-kemenag-dark tracking-wide">-</span>
-                </div>
-                <div class="sm:text-right">
-                  <span class="text-xs text-gray-500 uppercase font-semibold block mb-1">Status Verifikasi</span>
-                  <span id="card-status-badge" class="inline-block px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">
-                    Menunggu Verifikasi
-                  </span>
-                </div>
-              </div>
-
-              <!-- Detail Biodata -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-3.5 gap-x-6 text-sm">
-                <div class="border-b border-gray-100 pb-2">
-                  <span class="text-gray-400 text-xs block">Nama Lengkap Siswa</span>
-                  <span id="card-nama" class="font-bold text-gray-900">-</span>
-                </div>
-                <div class="border-b border-gray-100 pb-2">
-                  <span class="text-gray-400 text-xs block">NISN</span>
-                  <span id="card-nisn" class="font-bold text-gray-900">-</span>
-                </div>
-                <div class="border-b border-gray-100 pb-2">
-                  <span class="text-gray-400 text-xs block">Jalur Pendaftaran</span>
-                  <span id="card-jalur" class="font-bold text-kemenag-primary">-</span>
-                </div>
-                <div class="border-b border-gray-100 pb-2">
-                  <span class="text-gray-400 text-xs block">Jenis Kelamin</span>
-                  <span id="card-jk" class="font-semibold text-gray-800">-</span>
-                </div>
-                <div class="border-b border-gray-100 pb-2">
-                  <span class="text-gray-400 text-xs block">Tempat, Tanggal Lahir</span>
-                  <span id="card-ttl" class="font-semibold text-gray-800">-</span>
-                </div>
-                <div class="border-b border-gray-100 pb-2">
-                  <span class="text-gray-400 text-xs block">Asal Sekolah (SD/MI)</span>
-                  <span id="card-sekolah" class="font-semibold text-gray-800">-</span>
-                </div>
-                <div class="border-b border-gray-100 pb-2">
-                  <span class="text-gray-400 text-xs block">Nama Ayah / Ibu</span>
-                  <span id="card-ortu" class="font-semibold text-gray-800">-</span>
-                </div>
-                <div class="border-b border-gray-100 pb-2">
-                  <span class="text-gray-400 text-xs block">No. HP / WhatsApp</span>
-                  <span id="card-hp" class="font-semibold text-gray-800">-</span>
-                </div>
-                <div class="sm:col-span-2 border-b border-gray-100 pb-2">
-                  <span class="text-gray-400 text-xs block">Alamat Lengkap</span>
-                  <span id="card-alamat" class="font-semibold text-gray-800">-</span>
-                </div>
-                <div class="sm:col-span-2">
-                  <span class="text-gray-400 text-xs block">Waktu Pendaftaran</span>
-                  <span id="card-timestamp" class="font-medium text-gray-600 text-xs">-</span>
-                </div>
-              </div>
-
-              <!-- Catatan Kaki Kartu -->
-              <div class="bg-kemenag-light/70 p-4 rounded-xl text-xs text-gray-700 border border-green-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                <div>
-                  <p class="font-bold text-kemenag-dark mb-1">Catatan Penting:</p>
-                  <p>Harap cetak dan bawa kartu bukti pendaftaran ini beserta berkas asli saat jadwal verifikasi faktual di MTsN 9 Kediri.</p>
-                </div>
-                <div class="text-right shrink-0 hidden sm:block">
-                  <p class="text-[11px] text-gray-500">Kediri, 2026</p>
-                  <p class="font-bold text-kemenag-dark mt-6">Panitia PPDB MTsN 9 Kediri</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Tombol Aksi Cetak -->
-          <div class="mt-5 flex justify-end gap-3 no-print">
-            <button onclick="window.print()" class="bg-kemenag-gold hover:bg-yellow-500 text-gray-900 font-bold px-6 py-3 rounded-xl shadow transition flex items-center gap-2 text-sm">
-              <i class="fa-solid fa-print"></i> Cetak Kartu Bukti (PDF / Printer)
-            </button>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
     <!-- TAB 4: DASHBOARD ADMIN PANITIA                                      -->
     <!-- =================================================================== -->
     <section id="tab-admin" class="tab-content py-10 px-4">
@@ -704,8 +749,13 @@
           <form id="adminLoginForm" class="space-y-4">
             <div>
               <label class="block text-xs font-bold text-gray-700 uppercase mb-1.5">Password Panitia</label>
-              <input type="password" id="adminPasswordInput" placeholder="••••••••••••" required
-                class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:ring-2 focus:ring-kemenag-primary outline-none" />
+              <div class="relative">
+                <input type="password" id="adminPasswordInput" placeholder="Masukkan password admin..." required
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 pr-11 text-sm focus:ring-2 focus:ring-kemenag-primary outline-none" />
+                <button type="button" onclick="toggleAdminPwdVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700">
+                  <i id="adminPwdEyeIcon" class="fa-regular fa-eye"></i>
+                </button>
+              </div>
             </div>
             <button type="submit" class="w-full bg-kemenag-primary hover:bg-kemenag-dark text-white font-bold py-3 rounded-xl text-sm shadow transition">
               Masuk Dashboard
@@ -717,14 +767,20 @@
         <div id="adminDashboardContent" class="hidden space-y-6">
           
           <!-- Header & Tombol Refresh / Logout -->
-          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-2xl shadow-sm border border-gray-100 no-print">
             <div>
               <h2 class="text-xl font-bold text-gray-900">Dashboard Panitia PPDB MTsN 9 Kediri</h2>
-              <p class="text-xs text-gray-500">Kelola verifikasi berkas dan status kelulusan calon siswa secara real-time.</p>
+              <p class="text-xs text-gray-500">Kelola verifikasi berkas, detail peserta, dan laporan rekapitulasi harian/keseluruhan.</p>
             </div>
-            <div class="flex gap-2">
+            <div class="flex flex-wrap gap-2">
+              <button onclick="openReportModal('harian')" class="bg-kemenag-primary hover:bg-kemenag-dark text-white font-semibold px-4 py-2 rounded-xl text-xs transition flex items-center gap-1.5 shadow-sm">
+                <i class="fa-solid fa-calendar-day"></i> Laporan Harian
+              </button>
+              <button onclick="openReportModal('semua')" class="bg-kemenag-gold hover:bg-yellow-500 text-gray-900 font-bold px-4 py-2 rounded-xl text-xs transition flex items-center gap-1.5 shadow-sm">
+                <i class="fa-solid fa-file-lines"></i> Laporan Semua Data
+              </button>
               <button onclick="fetchAdminData()" class="bg-kemenag-light hover:bg-green-200 text-kemenag-dark font-semibold px-4 py-2 rounded-xl text-xs transition flex items-center gap-1.5">
-                <i class="fa-solid fa-rotate"></i> Refresh Data
+                <i class="fa-solid fa-rotate"></i> Refresh
               </button>
               <button onclick="logoutAdmin()" class="bg-red-50 hover:bg-red-100 text-red-600 font-semibold px-4 py-2 rounded-xl text-xs transition flex items-center gap-1.5">
                 <i class="fa-solid fa-right-from-bracket"></i> Keluar
@@ -733,7 +789,11 @@
           </div>
 
           <!-- Kartu Statistik Rekapitulasi -->
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="grid grid-cols-2 lg:grid-cols-5 gap-4 no-print">
+            <div class="bg-white p-5 rounded-2xl shadow-sm border-l-4 border-blue-600">
+              <span class="text-xs font-semibold text-gray-500">Pendaftar Hari Ini</span>
+              <h3 id="stat-today" class="text-3xl font-extrabold text-blue-700 mt-1">0</h3>
+            </div>
             <div class="bg-white p-5 rounded-2xl shadow-sm border-l-4 border-kemenag-primary">
               <span class="text-xs font-semibold text-gray-500">Total Pendaftar</span>
               <h3 id="stat-total" class="text-3xl font-extrabold text-gray-900 mt-1">0</h3>
@@ -746,16 +806,18 @@
               <span class="text-xs font-semibold text-gray-500">Diterima / Lulus</span>
               <h3 id="stat-accepted" class="text-3xl font-extrabold text-emerald-600 mt-1">0</h3>
             </div>
-            <div class="bg-white p-5 rounded-2xl shadow-sm border-l-4 border-rose-500">
+            <div class="bg-white p-5 rounded-2xl shadow-sm border-l-4 border-rose-500 col-span-2 lg:col-span-1">
               <span class="text-xs font-semibold text-gray-500">Perlu Perbaikan</span>
               <h3 id="stat-revision" class="text-3xl font-extrabold text-rose-600 mt-1">0</h3>
             </div>
           </div>
 
           <!-- Filter & Pencarian Tabel -->
-          <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 flex flex-col sm:flex-row gap-3">
+          <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 flex flex-col sm:flex-row gap-3 no-print">
             <input type="text" id="adminSearchInput" onkeyup="filterAdminTable()" placeholder="Cari Nama Siswa, NISN, atau Asal Sekolah..."
               class="flex-grow rounded-xl border border-gray-300 px-4 py-2 text-sm outline-none focus:border-kemenag-primary" />
+            <input type="date" id="adminFilterTanggal" onchange="filterAdminTable()" title="Filter Tanggal Daftar"
+              class="rounded-xl border border-gray-300 px-3 py-2 text-sm bg-white outline-none text-gray-700" />
             <select id="adminFilterJalur" onchange="filterAdminTable()" class="rounded-xl border border-gray-300 px-4 py-2 text-sm bg-white outline-none">
               <option value="">Semua Jalur</option>
               <option value="Reguler">Reguler</option>
@@ -771,7 +833,7 @@
           </div>
 
           <!-- Tabel Data Pendaftar -->
-          <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+          <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden no-print">
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse">
                 <thead>
@@ -781,7 +843,7 @@
                     <th class="py-3.5 px-4">Asal Sekolah</th>
                     <th class="py-3.5 px-4">Jalur</th>
                     <th class="py-3.5 px-4">WA & Berkas</th>
-                    <th class="py-3.5 px-4">Status Verifikasi</th>
+                    <th class="py-3.5 px-4">Verifikasi & Aksi</th>
                   </tr>
                 </thead>
                 <tbody id="adminTableBody" class="divide-y divide-gray-100 text-sm">
@@ -794,6 +856,202 @@
         </div>
       </div>
     </section>
+
+    <!-- =================================================================== -->
+    <!-- MODAL 1: DETAIL & VERIFIKASI PESERTA (ADMIN)                        -->
+    <!-- =================================================================== -->
+    <div id="verifyModal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4 no-print">
+      <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border-t-4 border-kemenag-primary">
+        <div class="flex justify-between items-center p-5 border-b border-gray-200 sticky top-0 bg-white z-10">
+          <div>
+            <span class="text-xs font-bold text-kemenag-primary uppercase">Panel Verifikasi Panitia</span>
+            <h3 class="text-lg font-extrabold text-gray-900" id="vmodal-title">Detail Peserta PPDB</h3>
+          </div>
+          <button onclick="closeVerifyModal()" class="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-600">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="p-6 space-y-5 text-sm">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-gray-50 p-4 rounded-xl border border-gray-200">
+            <div>
+              <span class="text-xs text-gray-400 block">Nomor Pendaftaran</span>
+              <span id="vmodal-noreg" class="font-extrabold text-kemenag-dark text-base">-</span>
+            </div>
+            <div>
+              <span class="text-xs text-gray-400 block">Waktu Pendaftaran</span>
+              <span id="vmodal-time" class="font-semibold text-gray-700">-</span>
+            </div>
+            <div>
+              <span class="text-xs text-gray-400 block">Nama Lengkap</span>
+              <span id="vmodal-nama" class="font-bold text-gray-900">-</span>
+            </div>
+            <div>
+              <span class="text-xs text-gray-400 block">NISN</span>
+              <span id="vmodal-nisn" class="font-bold text-gray-900">-</span>
+            </div>
+            <div>
+              <span class="text-xs text-gray-400 block">Jalur Pendaftaran</span>
+              <span id="vmodal-jalur" class="font-bold text-kemenag-primary">-</span>
+            </div>
+            <div>
+              <span class="text-xs text-gray-400 block">Jenis Kelamin</span>
+              <span id="vmodal-jk" class="font-semibold text-gray-800">-</span>
+            </div>
+            <div>
+              <span class="text-xs text-gray-400 block">Tempat, Tanggal Lahir</span>
+              <span id="vmodal-ttl" class="font-semibold text-gray-800">-</span>
+            </div>
+            <div>
+              <span class="text-xs text-gray-400 block">Asal Sekolah (SD/MI)</span>
+              <span id="vmodal-sekolah" class="font-semibold text-gray-800">-</span>
+            </div>
+            <div>
+              <span class="text-xs text-gray-400 block">Nama Ayah & Ibu</span>
+              <span id="vmodal-ortu" class="font-semibold text-gray-800">-</span>
+            </div>
+            <div>
+              <span class="text-xs text-gray-400 block">No. HP / WhatsApp</span>
+              <a id="vmodal-wa" href="#" target="_blank" class="font-bold text-emerald-700 hover:underline">-</a>
+            </div>
+            <div class="sm:col-span-2">
+              <span class="text-xs text-gray-400 block">Alamat Lengkap</span>
+              <span id="vmodal-alamat" class="font-semibold text-gray-800">-</span>
+            </div>
+          </div>
+
+          <!-- Cek Berkas Persyaratan -->
+          <div class="bg-blue-50/70 border border-blue-200 p-4 rounded-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+            <div>
+              <p class="font-bold text-blue-900 text-xs uppercase">Dokumen Persyaratan Terlampir</p>
+              <p class="text-xs text-blue-700 mt-0.5">Periksa kelengkapan KK, Akta Kelahiran, Rapor, dan Foto sebelum memverifikasi.</p>
+            </div>
+            <div id="vmodal-berkas-box"></div>
+          </div>
+
+          <!-- Tombol Keputusan Verifikasi -->
+          <div class="pt-2 border-t border-gray-200">
+            <label class="block text-xs font-bold text-gray-700 uppercase mb-2.5">Tetapkan Status Verifikasi Peserta:</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <button type="button" onclick="submitModalVerification('Diterima')" class="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow">
+                <i class="fa-solid fa-circle-check"></i> Verifikasi & Terima
+              </button>
+              <button type="button" onclick="submitModalVerification('Perlu Perbaikan')" class="py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow">
+                <i class="fa-solid fa-triangle-exclamation"></i> Perlu Perbaikan
+              </button>
+              <button type="button" onclick="submitModalVerification('Menunggu Verifikasi')" class="py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow">
+                <i class="fa-solid fa-clock"></i> Menunggu Verifikasi
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL 2: LAPORAN PENDAFTAR HARIAN & SEMUA DATA (PRINT / EXCEL CSV)  -->
+    <!-- =================================================================== -->
+    <div id="reportModal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4">
+      <div class="bg-white rounded-2xl shadow-2xl max-w-5xl w-full max-h-[92vh] overflow-y-auto border-t-4 border-kemenag-gold">
+        
+        <!-- Toolbar Atas Modal Laporan (Tidak ikut tercetak) -->
+        <div class="flex flex-wrap justify-between items-center gap-3 p-4 border-b border-gray-200 sticky top-0 bg-white z-10 no-print">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="switchReportMode('harian')" id="rep-tab-harian" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-kemenag-primary text-white">
+              Laporan Harian
+            </button>
+            <button onclick="switchReportMode('semua')" id="rep-tab-semua" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-gray-100 text-gray-700">
+              Laporan Semua Pendaftar
+            </button>
+            <div id="rep-date-picker-box" class="flex items-center gap-1.5 ml-2">
+              <label class="text-xs font-semibold text-gray-600">Pilih Tanggal:</label>
+              <input type="date" id="reportDateInput" onchange="generateAdminReport()" class="border border-gray-300 rounded-lg px-2.5 py-1.5 text-xs outline-none focus:border-kemenag-primary" />
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button onclick="exportReportToCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3.5 py-2 rounded-lg text-xs flex items-center gap-1.5">
+              <i class="fa-solid fa-file-excel"></i> Unduh CSV / Excel
+            </button>
+            <button onclick="printAdminReport()" class="bg-kemenag-gold hover:bg-yellow-500 text-gray-900 font-bold px-3.5 py-2 rounded-lg text-xs flex items-center gap-1.5">
+              <i class="fa-solid fa-print"></i> Cetak Laporan
+            </button>
+            <button onclick="closeReportModal()" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-600">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Area Dokumen Laporan Siap Cetak -->
+        <div id="printableAdminReport" class="p-6 sm:p-8 space-y-5 text-gray-900">
+          <!-- Kop Laporan -->
+          <div class="border-b-2 border-kemenag-primary pb-4 flex items-center gap-4">
+            <div class="w-14 h-14 rounded-xl bg-kemenag-primary text-kemenag-gold flex items-center justify-center text-3xl shrink-0">
+              <i class="fa-solid fa-mosque"></i>
+            </div>
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-kemenag-primary">Kementerian Agama Kabupaten Kediri</p>
+              <h3 id="reportHeaderTitle" class="text-lg sm:text-xl font-extrabold text-gray-900">LAPORAN REKAPITULASI PENDAFTAR PPDB</h3>
+              <p id="reportHeaderSubtitle" class="text-xs text-gray-600">MTsN 9 Kediri • Tahun Pelajaran 2026/2027</p>
+            </div>
+          </div>
+
+          <!-- Ringkasan Angka Laporan -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+            <div class="border border-gray-200 rounded-lg p-3 bg-gray-50">
+              <span class="text-gray-500 block">Jumlah Pendaftar</span>
+              <strong id="rep-sum-total" class="text-lg text-gray-900">0</strong>
+            </div>
+            <div class="border border-gray-200 rounded-lg p-3 bg-emerald-50/50">
+              <span class="text-gray-500 block">Diterima / Terverifikasi</span>
+              <strong id="rep-sum-accepted" class="text-lg text-emerald-700">0</strong>
+            </div>
+            <div class="border border-gray-200 rounded-lg p-3 bg-amber-50/50">
+              <span class="text-gray-500 block">Menunggu Verifikasi</span>
+              <strong id="rep-sum-pending" class="text-lg text-amber-700">0</strong>
+            </div>
+            <div class="border border-gray-200 rounded-lg p-3 bg-rose-50/50">
+              <span class="text-gray-500 block">Perlu Perbaikan</span>
+              <strong id="rep-sum-revision" class="text-lg text-rose-700">0</strong>
+            </div>
+          </div>
+
+          <!-- Tabel Isi Laporan -->
+          <div class="overflow-x-auto border border-gray-300 rounded-lg">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-kemenag-primary text-white">
+                  <th class="py-2 px-2.5 border-r border-green-700">No</th>
+                  <th class="py-2 px-2.5 border-r border-green-700">Waktu Daftar</th>
+                  <th class="py-2 px-2.5 border-r border-green-700">No. Pendaftaran</th>
+                  <th class="py-2 px-2.5 border-r border-green-700">NISN</th>
+                  <th class="py-2 px-2.5 border-r border-green-700">Nama Lengkap</th>
+                  <th class="py-2 px-2.5 border-r border-green-700">L/P</th>
+                  <th class="py-2 px-2.5 border-r border-green-700">Asal Sekolah</th>
+                  <th class="py-2 px-2.5 border-r border-green-700">Jalur</th>
+                  <th class="py-2 px-2.5">Status</th>
+                </tr>
+              </thead>
+              <tbody id="reportTableBody" class="divide-y divide-gray-200">
+                <!-- Diisi dinamis via JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Tanda Tangan Laporan -->
+          <div class="pt-4 flex justify-end text-xs">
+            <div class="text-center w-56">
+              <p id="reportPrintDate" class="text-gray-600">Kediri, -</p>
+              <p class="font-bold text-gray-800 mt-0.5">Ketua Panitia PPDB MTsN 9 Kediri,</p>
+              <div class="h-14"></div>
+              <p class="font-bold underline text-gray-900">____________________________</p>
+              <p class="text-[11px] text-gray-500">NIP. ........................................</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
 
   </main>
 
@@ -819,7 +1077,8 @@
      * URL WEB APP GOOGLE APPS SCRIPT
      * Ganti string di bawah ini dengan URL Web App hasil deploy Code.gs Anda!
      */
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwZU91G6bzr4h1sBOdXktGBivXee2THt7R7ujfa8Y42ZcdB6luEYZPPqFNDXwL_UK6wFg/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyKjnKVI3Z2uy14x7F246jGGet1VK4Q67JbsMeCnJwxlKqujsbav9AXw021YSLgLrXBZA/exec";
+    const ADMIN_PASSWORD_DEFAULT = "ppdb2026";
 
     // State Global Aplikasi
     let adminPasswordSaved = "";
@@ -838,11 +1097,15 @@
       // Update gaya tombol navigasi desktop
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.classList.remove('bg-kemenag-primary', 'text-white');
-        btn.classList.add('text-gray-700');
+        if (btn.id === 'nav-admin') {
+          btn.classList.add('text-amber-800', 'bg-amber-50');
+        } else {
+          btn.classList.add('text-gray-700');
+        }
       });
       const activeBtn = document.getElementById(`nav-${tabName}`);
       if (activeBtn) {
-        activeBtn.classList.remove('text-gray-700');
+        activeBtn.classList.remove('text-gray-700', 'text-amber-800', 'bg-amber-50');
         activeBtn.classList.add('bg-kemenag-primary', 'text-white');
       }
 
@@ -876,7 +1139,7 @@
         Swal.fire({
           icon: 'warning',
           title: 'URL Backend Belum Diatur',
-          text: 'Silakan pasang URL Web App Google Apps Script pada variabel SCRIPT_URL di dalam kode index.html terlebih dahulu.',
+          text: 'Silakan pasang URL Web App Google Apps Script pada variabel SCRIPT_URL terlebih dahulu.',
           confirmButtonColor: '#006400'
         });
         return false;
@@ -910,7 +1173,6 @@
 
       if (fileInput.files.length > 0) {
         const file = fileInput.files[0];
-        // Batasi ukuran maksimal 4MB agar aman dikirim via JSON Base64 ke Apps Script
         if (file.size > 4 * 1024 * 1024) {
           Swal.fire({
             icon: 'error',
@@ -924,7 +1186,7 @@
         showLoading("Mengonversi Berkas...", "Menyiapkan dokumen untuk diunggah ke Google Drive...");
         try {
           const base64Full = await fileToBase64(file);
-          fileBase64 = base64Full.split(',')[1]; // Ambil string base64 murni tanpa prefix data:...
+          fileBase64 = base64Full.split(',')[1];
           fileName = file.name;
           fileMimeType = file.type;
         } catch (err) {
@@ -958,7 +1220,6 @@
       showLoading("Mengirim Pendaftaran...", "Menyimpan data ke database MTsN 9 Kediri...");
 
       try {
-        // Menggunakan Content-Type text/plain agar terhindar dari CORS preflight error di Apps Script
         const response = await fetch(SCRIPT_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -979,9 +1240,9 @@
                 <span class="text-xs text-gray-500 block">Nomor Pendaftaran Anda:</span>
                 <strong class="text-xl text-green-800">${result.data.No_Pendaftaran}</strong>
               </div>
-              <p class="text-xs text-gray-500">Klik tombol di bawah untuk langsung melihat dan mencetak Kartu Bukti Pendaftaran.</p>
+              <p class="text-xs text-gray-500">Klik tombol di bawah untuk langsung melihat dan mencetak Kartu Bukti Pendaftaran atau Kartu Peserta Ujian.</p>
             `,
-            confirmButtonText: 'Lihat & Cetak Kartu Bukti',
+            confirmButtonText: 'Lihat & Cetak Kartu',
             confirmButtonColor: '#006400'
           }).then(() => {
             renderRegistrationCard(result.data);
@@ -1018,7 +1279,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // 4. CEK STATUS & CETAK BUKTI PENDAFTARAN
+    // 4. CEK STATUS & CETAK BUKTI / KARTU PESERTA UJIAN
     // -----------------------------------------------------------------------
     document.getElementById('searchStatusForm').addEventListener('submit', async function(e) {
       e.preventDefault();
@@ -1073,7 +1334,7 @@
       // Isi Data Kartu Peserta Ujian (Ukuran Standar 10.5 x 14.8 cm)
       const noReg = data.No_Pendaftaran || "PPDB2026-0000";
       const seqNum = noReg.split("-")[1] || "0001";
-      const ruangNum = Math.ceil((parseInt(seqNum, 10) || 1) / 20); // 20 peserta per ruang
+      const ruangNum = Math.ceil((parseInt(seqNum, 10) || 1) / 20);
       const ruangFormatted = String(ruangNum).padStart(2, "0");
 
       document.getElementById('exam-no-peserta').innerText = `UJN-2026-${seqNum}`;
@@ -1125,7 +1386,7 @@
     }
 
     function printCard(mode) {
-      document.body.classList.remove('print-mode-bukti', 'print-mode-ujian');
+      document.body.classList.remove('print-mode-bukti', 'print-mode-ujian', 'print-mode-laporan');
       if (mode === 'ujian') {
         document.body.classList.add('print-mode-ujian');
       } else {
@@ -1135,14 +1396,95 @@
     }
 
     // -----------------------------------------------------------------------
-    // 5. DASHBOARD ADMIN PANITIA
+    // 5. DASHBOARD ADMIN PANITIA, VERIFIKASI & LAPORAN
     // -----------------------------------------------------------------------
+    let selectedVerifyStudentNo = "";
+    let currentReportMode = "harian";
+    let currentReportFilteredData = [];
+
+    function toggleAdminPwdVisibility() {
+      const input = document.getElementById('adminPasswordInput');
+      const icon = document.getElementById('adminPwdEyeIcon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.replace('fa-eye', 'fa-eye-slash');
+      } else {
+        input.type = 'password';
+        icon.classList.replace('fa-eye-slash', 'fa-eye');
+      }
+    }
+
     document.getElementById('adminLoginForm').addEventListener('submit', async function(e) {
       e.preventDefault();
-      if (!checkScriptUrlConfigured()) return;
+      const pwd = document.getElementById('adminPasswordInput').value.trim();
 
-      const pwd = document.getElementById('adminPasswordInput').value;
+      if (pwd !== ADMIN_PASSWORD_DEFAULT) {
+        Swal.fire({
+          icon: 'error',
+          title: 'Password Salah',
+          text: 'Kata sandi panitia tidak sesuai. Silakan coba lagi.',
+          confirmButtonColor: '#006400'
+        });
+        return;
+      }
+
       adminPasswordSaved = pwd;
+
+      // Jika URL Apps Script belum dipasang, aktifkan Mode Simulasi / Preview agar admin tetap bisa mencoba fitur
+      if (!SCRIPT_URL || SCRIPT_URL === "MASUKKAN_URL_WEB_APP_APPS_SCRIPT_DISINI") {
+        const now = new Date();
+        const todayStr = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()} 08:15:00`;
+        allStudentsCache = [
+          {
+            Timestamp: todayStr,
+            No_Pendaftaran: "PPDB2026-0001",
+            Jalur_Pendaftaran: "Prestasi",
+            NISN: "0134567891",
+            Nama_Lengkap: "Ahmad Fauzan Al-Ghifari",
+            Tempat_Lahir: "Kediri",
+            Tanggal_Lahir: "2013-05-14",
+            Jenis_Kelamin: "Laki-laki",
+            Alamat_Lengkap: "Ds. Tulungrejo, Kec. Pare, Kab. Kediri",
+            Asal_Sekolah: "MIN 1 Kediri",
+            Nama_Ayah: "H. Abdullah",
+            Nama_Ibu: "Siti Aminah",
+            No_HP_WA: "081234567801",
+            Link_Berkas_Drive: "-",
+            Status_Verifikasi: "Diterima"
+          },
+          {
+            Timestamp: todayStr,
+            No_Pendaftaran: "PPDB2026-0002",
+            Jalur_Pendaftaran: "Reguler",
+            NISN: "0134567892",
+            Nama_Lengkap: "Zahra Aulia Rahmadani",
+            Tempat_Lahir: "Kediri",
+            Tanggal_Lahir: "2013-08-21",
+            Jenis_Kelamin: "Perempuan",
+            Alamat_Lengkap: "Jl. PB Sudirman No. 45, Pare, Kediri",
+            Asal_Sekolah: "SDN Pare 1",
+            Nama_Ayah: "Budi Santoso",
+            Nama_Ibu: "Rina Marlina",
+            No_HP_WA: "081234567802",
+            Link_Berkas_Drive: "-",
+            Status_Verifikasi: "Menunggu Verifikasi"
+          }
+        ];
+        document.getElementById('adminLoginBox').classList.add('hidden');
+        document.getElementById('adminDashboardContent').classList.remove('hidden');
+        updateAdminStats(allStudentsCache);
+        renderAdminTable(allStudentsCache);
+        Swal.fire({
+          toast: true,
+          position: 'top-end',
+          icon: 'info',
+          title: 'Login Berhasil (Mode Preview Lokal)',
+          showConfirmButton: false,
+          timer: 3000
+        });
+        return;
+      }
+
       await fetchAdminData();
     });
 
@@ -1188,7 +1530,30 @@
       document.getElementById('adminLoginBox').classList.remove('hidden');
     }
 
+    /**
+     * Helper konversi Timestamp "dd/MM/yyyy HH:mm:ss" ke format input date "yyyy-MM-dd"
+     */
+    function extractIsoDateFromTimestamp(ts) {
+      if (!ts) return "";
+      const datePart = ts.split(" ")[0]; // "dd/MM/yyyy"
+      const parts = datePart.split("/");
+      if (parts.length === 3) {
+        return `${parts[2]}-${parts[1].padStart(2, '0')}-${parts[0].padStart(2, '0')}`;
+      }
+      return "";
+    }
+
+    function getTodayIsoDate() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
     function updateAdminStats(data) {
+      const todayIso = getTodayIsoDate();
+      document.getElementById('stat-today').innerText = data.filter(d => extractIsoDateFromTimestamp(d.Timestamp) === todayIso).length;
       document.getElementById('stat-total').innerText = data.length;
       document.getElementById('stat-pending').innerText = data.filter(d => d.Status_Verifikasi === "Menunggu Verifikasi").length;
       document.getElementById('stat-accepted').innerText = data.filter(d => d.Status_Verifikasi === "Diterima").length;
@@ -1211,8 +1576,8 @@
       data.forEach(student => {
         const hasLink = student.Link_Berkas_Drive && student.Link_Berkas_Drive.startsWith("http");
         const berkasBtn = hasLink
-          ? `<a href="${student.Link_Berkas_Drive}" target="_blank" class="inline-flex items-center gap-1 text-xs bg-blue-50 text-blue-700 hover:bg-blue-100 px-2.5 py-1 rounded-md font-semibold mt-1"><i class="fa-solid fa-file-pdf"></i> Lihat Berkas</a>`
-          : `<span class="text-[11px] text-gray-400 block mt-1">Tidak ada file</span>`;
+          ? `<a href="${student.Link_Berkas_Drive}" target="_blank" class="inline-flex items-center gap-1 text-xs bg-blue-50 text-blue-700 hover:bg-blue-100 px-2.5 py-1 rounded-md font-semibold mt-1"><i class="fa-solid fa-file-pdf"></i> Berkas</a>`
+          : `<span class="text-[11px] text-gray-400 block mt-1">Tanpa file</span>`;
 
         const waClean = (student.No_HP_WA || "").replace(/[^0-9]/g, '').replace(/^0/, '62');
         const waLink = waClean ? `https://wa.me/${waClean}` : "#";
@@ -1241,15 +1606,21 @@
             ${berkasBtn}
           </td>
           <td class="py-3.5 px-4">
-            <select onchange="updateStudentStatus('${student.No_Pendaftaran}', this.value)" 
-              class="rounded-lg border border-gray-300 px-2.5 py-1.5 text-xs font-bold outline-none cursor-pointer
-              ${student.Status_Verifikasi === 'Diterima' ? 'bg-emerald-50 text-emerald-800 border-emerald-300' : 
-                student.Status_Verifikasi === 'Perlu Perbaikan' ? 'bg-rose-50 text-rose-800 border-rose-300' : 
-                'bg-amber-50 text-amber-800 border-amber-300'}">
-              <option value="Menunggu Verifikasi" ${student.Status_Verifikasi === 'Menunggu Verifikasi' ? 'selected' : ''}>Menunggu Verifikasi</option>
-              <option value="Diterima" ${student.Status_Verifikasi === 'Diterima' ? 'selected' : ''}>Diterima</option>
-              <option value="Perlu Perbaikan" ${student.Status_Verifikasi === 'Perlu Perbaikan' ? 'selected' : ''}>Perlu Perbaikan</option>
-            </select>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="openVerifyModal('${student.No_Pendaftaran}')" title="Periksa Detail & Verifikasi"
+                class="px-2.5 py-1.5 rounded-lg bg-kemenag-primary hover:bg-kemenag-dark text-white text-xs font-bold flex items-center gap-1 shadow-sm">
+                <i class="fa-solid fa-user-check"></i> Verifikasi
+              </button>
+              <select onchange="updateStudentStatus('${student.No_Pendaftaran}', this.value)" 
+                class="rounded-lg border border-gray-300 px-2 py-1.5 text-xs font-bold outline-none cursor-pointer
+                ${student.Status_Verifikasi === 'Diterima' ? 'bg-emerald-50 text-emerald-800 border-emerald-300' : 
+                  student.Status_Verifikasi === 'Perlu Perbaikan' ? 'bg-rose-50 text-rose-800 border-rose-300' : 
+                  'bg-amber-50 text-amber-800 border-amber-300'}">
+                <option value="Menunggu Verifikasi" ${student.Status_Verifikasi === 'Menunggu Verifikasi' ? 'selected' : ''}>Menunggu Verifikasi</option>
+                <option value="Diterima" ${student.Status_Verifikasi === 'Diterima' ? 'selected' : ''}>Diterima</option>
+                <option value="Perlu Perbaikan" ${student.Status_Verifikasi === 'Perlu Perbaikan' ? 'selected' : ''}>Perlu Perbaikan</option>
+              </select>
+            </div>
           </td>
         `;
         tbody.appendChild(tr);
@@ -1258,6 +1629,7 @@
 
     function filterAdminTable() {
       const keyword = document.getElementById('adminSearchInput').value.toLowerCase();
+      const tanggal = document.getElementById('adminFilterTanggal').value;
       const jalur = document.getElementById('adminFilterJalur').value;
       const status = document.getElementById('adminFilterStatus').value;
 
@@ -1268,16 +1640,227 @@
           (item.No_Pendaftaran || "").toLowerCase().includes(keyword) ||
           (item.Asal_Sekolah || "").toLowerCase().includes(keyword);
 
+        const matchTanggal = tanggal === "" || extractIsoDateFromTimestamp(item.Timestamp) === tanggal;
         const matchJalur = jalur === "" || item.Jalur_Pendaftaran === jalur;
         const matchStatus = status === "" || item.Status_Verifikasi === status;
 
-        return matchKeyword && matchJalur && matchStatus;
+        return matchKeyword && matchTanggal && matchJalur && matchStatus;
       });
 
       renderAdminTable(filtered);
     }
 
+    // -----------------------------------------------------------------------
+    // MODAL VERIFIKASI DETAIL PESERTA
+    // -----------------------------------------------------------------------
+    function openVerifyModal(noPendaftaran) {
+      const student = allStudentsCache.find(s => s.No_Pendaftaran === noPendaftaran);
+      if (!student) return;
+
+      selectedVerifyStudentNo = noPendaftaran;
+      document.getElementById('vmodal-title').innerText = `Verifikasi Peserta: ${student.Nama_Lengkap}`;
+      document.getElementById('vmodal-noreg').innerText = student.No_Pendaftaran || "-";
+      document.getElementById('vmodal-time').innerText = student.Timestamp || "-";
+      document.getElementById('vmodal-nama').innerText = student.Nama_Lengkap || "-";
+      document.getElementById('vmodal-nisn').innerText = student.NISN || "-";
+      document.getElementById('vmodal-jalur').innerText = student.Jalur_Pendaftaran || "-";
+      document.getElementById('vmodal-jk').innerText = student.Jenis_Kelamin || "-";
+      document.getElementById('vmodal-ttl').innerText = `${student.Tempat_Lahir || "-"}, ${student.Tanggal_Lahir || "-"}`;
+      document.getElementById('vmodal-sekolah').innerText = student.Asal_Sekolah || "-";
+      document.getElementById('vmodal-ortu').innerText = `${student.Nama_Ayah || "-"} / ${student.Nama_Ibu || "-"}`;
+      document.getElementById('vmodal-alamat').innerText = student.Alamat_Lengkap || "-";
+
+      const waClean = (student.No_HP_WA || "").replace(/[^0-9]/g, '').replace(/^0/, '62');
+      const waEl = document.getElementById('vmodal-wa');
+      waEl.innerText = student.No_HP_WA || "-";
+      waEl.href = waClean ? `https://wa.me/${waClean}` : "#";
+
+      const berkasBox = document.getElementById('vmodal-berkas-box');
+      if (student.Link_Berkas_Drive && student.Link_Berkas_Drive.startsWith("http")) {
+        berkasBox.innerHTML = `<a href="${student.Link_Berkas_Drive}" target="_blank" class="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-2 rounded-xl text-xs shadow"><i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Berkas Drive</a>`;
+      } else {
+        berkasBox.innerHTML = `<span class="text-xs font-semibold text-gray-500 bg-white px-3 py-1.5 rounded-lg border border-gray-200">Tidak ada tautan berkas</span>`;
+      }
+
+      const modal = document.getElementById('verifyModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeVerifyModal() {
+      const modal = document.getElementById('verifyModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function submitModalVerification(newStatus) {
+      if (!selectedVerifyStudentNo) return;
+      closeVerifyModal();
+      await updateStudentStatus(selectedVerifyStudentNo, newStatus);
+    }
+
+    // -----------------------------------------------------------------------
+    // MODAL LAPORAN HARIAN & LAPORAN SEMUA PENDAFTAR
+    // -----------------------------------------------------------------------
+    function openReportModal(mode = 'harian') {
+      document.getElementById('reportDateInput').value = getTodayIsoDate();
+      const modal = document.getElementById('reportModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      switchReportMode(mode);
+    }
+
+    function closeReportModal() {
+      const modal = document.getElementById('reportModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchReportMode(mode) {
+      currentReportMode = mode;
+      const btnHarian = document.getElementById('rep-tab-harian');
+      const btnSemua = document.getElementById('rep-tab-semua');
+      const dateBox = document.getElementById('rep-date-picker-box');
+
+      if (mode === 'harian') {
+        btnHarian.className = "px-3.5 py-2 rounded-lg text-xs font-bold bg-kemenag-primary text-white";
+        btnSemua.className = "px-3.5 py-2 rounded-lg text-xs font-bold bg-gray-100 text-gray-700";
+        dateBox.classList.remove('hidden');
+      } else {
+        btnSemua.className = "px-3.5 py-2 rounded-lg text-xs font-bold bg-kemenag-primary text-white";
+        btnHarian.className = "px-3.5 py-2 rounded-lg text-xs font-bold bg-gray-100 text-gray-700";
+        dateBox.classList.add('hidden');
+      }
+      generateAdminReport();
+    }
+
+    function generateAdminReport() {
+      const selectedDate = document.getElementById('reportDateInput').value || getTodayIsoDate();
+      let filtered = [];
+
+      if (currentReportMode === 'harian') {
+        filtered = allStudentsCache.filter(s => extractIsoDateFromTimestamp(s.Timestamp) === selectedDate);
+        const [y, m, d] = selectedDate.split("-");
+        document.getElementById('reportHeaderTitle').innerText = `LAPORAN HARIAN PENDAFTAR PPDB (${d}/${m}/${y})`;
+      } else {
+        filtered = [...allStudentsCache];
+        document.getElementById('reportHeaderTitle').innerText = "LAPORAN KESELURUHAN PENDAFTAR PPDB";
+      }
+
+      // Urutkan kronologis dari nomor pendaftaran terkecil untuk laporan resmi
+      filtered.sort((a, b) => (a.No_Pendaftaran || "").localeCompare(b.No_Pendaftaran || ""));
+      currentReportFilteredData = filtered;
+
+      // Update ringkasan
+      document.getElementById('rep-sum-total').innerText = filtered.length;
+      document.getElementById('rep-sum-accepted').innerText = filtered.filter(d => d.Status_Verifikasi === "Diterima").length;
+      document.getElementById('rep-sum-pending').innerText = filtered.filter(d => d.Status_Verifikasi === "Menunggu Verifikasi").length;
+      document.getElementById('rep-sum-revision').innerText = filtered.filter(d => d.Status_Verifikasi === "Perlu Perbaikan").length;
+
+      // Render tabel laporan
+      const tbody = document.getElementById('reportTableBody');
+      tbody.innerHTML = "";
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" class="py-6 text-center text-gray-400">Tidak ada data pendaftar pada periode ini.</td></tr>`;
+      } else {
+        filtered.forEach((s, i) => {
+          const jkSingkat = s.Jenis_Kelamin === "Laki-laki" ? "L" : (s.Jenis_Kelamin === "Perempuan" ? "P" : "-");
+          const tr = document.createElement('tr');
+          tr.className = i % 2 === 1 ? "bg-gray-50" : "bg-white";
+          tr.innerHTML = `
+            <td class="py-2 px-2.5 border-r border-gray-200 text-center">${i + 1}</td>
+            <td class="py-2 px-2.5 border-r border-gray-200 whitespace-nowrap">${s.Timestamp || "-"}</td>
+            <td class="py-2 px-2.5 border-r border-gray-200 font-bold whitespace-nowrap">${s.No_Pendaftaran || "-"}</td>
+            <td class="py-2 px-2.5 border-r border-gray-200">${s.NISN || "-"}</td>
+            <td class="py-2 px-2.5 border-r border-gray-200 font-semibold">${s.Nama_Lengkap || "-"}</td>
+            <td class="py-2 px-2.5 border-r border-gray-200 text-center">${jkSingkat}</td>
+            <td class="py-2 px-2.5 border-r border-gray-200">${s.Asal_Sekolah || "-"}</td>
+            <td class="py-2 px-2.5 border-r border-gray-200">${s.Jalur_Pendaftaran || "-"}</td>
+            <td class="py-2 px-2.5 font-semibold">${s.Status_Verifikasi || "-"}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      const now = new Date();
+      const tglCetak = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+      document.getElementById('reportPrintDate').innerText = `Kediri, ${tglCetak}`;
+    }
+
+    function printAdminReport() {
+      document.body.classList.remove('print-mode-bukti', 'print-mode-ujian', 'print-mode-laporan');
+      document.body.classList.add('print-mode-laporan');
+      window.print();
+    }
+
+    function exportReportToCSV() {
+      if (!currentReportFilteredData || currentReportFilteredData.length === 0) {
+        Swal.fire({ icon: 'info', title: 'Data Kosong', text: 'Tidak ada data untuk diunduh pada laporan ini.', confirmButtonColor: '#006400' });
+        return;
+      }
+
+      const headers = [
+        "No", "Waktu Daftar", "No Pendaftaran", "Jalur", "NISN", "Nama Lengkap",
+        "Tempat Lahir", "Tanggal Lahir", "Jenis Kelamin", "Asal Sekolah",
+        "Nama Ayah", "Nama Ibu", "No HP/WA", "Alamat Lengkap", "Status Verifikasi"
+      ];
+
+      const rows = currentReportFilteredData.map((s, idx) => [
+        idx + 1,
+        s.Timestamp || "",
+        s.No_Pendaftaran || "",
+        s.Jalur_Pendaftaran || "",
+        `'${s.NISN || ""}`,
+        s.Nama_Lengkap || "",
+        s.Tempat_Lahir || "",
+        s.Tanggal_Lahir || "",
+        s.Jenis_Kelamin || "",
+        s.Asal_Sekolah || "",
+        s.Nama_Ayah || "",
+        s.Nama_Ibu || "",
+        `'${s.No_HP_WA || ""}`,
+        (s.Alamat_Lengkap || "").replace(/\r?\n|\r/g, " "),
+        s.Status_Verifikasi || ""
+      ]);
+
+      const csvContent = [headers, ...rows]
+        .map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(","))
+        .join("\n");
+
+      const blob = new Blob(["\uFEFF" + csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      const fileSuffix = currentReportMode === "harian"
+        ? `Harian_${document.getElementById('reportDateInput').value}`
+        : `Semua_Pendaftar`;
+
+      link.href = url;
+      link.download = `Laporan_PPDB_MTsN9Kediri_${fileSuffix}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
     async function updateStudentStatus(noPendaftaran, newStatus) {
+      // Jika mode lokal/preview (SCRIPT_URL belum diatur)
+      if (!SCRIPT_URL || SCRIPT_URL === "MASUKKAN_URL_WEB_APP_APPS_SCRIPT_DISINI") {
+        const idx = allStudentsCache.findIndex(s => s.No_Pendaftaran === noPendaftaran);
+        if (idx !== -1) allStudentsCache[idx].Status_Verifikasi = newStatus;
+        updateAdminStats(allStudentsCache);
+        filterAdminTable();
+        Swal.fire({
+          toast: true,
+          position: 'top-end',
+          icon: 'success',
+          title: `Status ${noPendaftaran} diubah menjadi "${newStatus}"`,
+          showConfirmButton: false,
+          timer: 2500
+        });
+        return;
+      }
+
       showLoading("Memperbarui Status...", `Mengubah status ${noPendaftaran} menjadi "${newStatus}"...`);
       try {
         const payload = {
